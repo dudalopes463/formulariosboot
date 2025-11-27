@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema Mock - Bootstrap SPA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <style>
+    .logo-img {
+  width: 40px;     
+  height: 40px;    
+  object-fit: cover;
+}
+.custom-nav {
+  background-color: #a83a3a !important; 
+}
+
+    body { padding-top: 70px; }
+    .page { display: none; }
+    .page.active { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark custom-nav fixed-top">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="#" onclick="navTo('home')">
+      <img src="images.png" 
+     class="rounded-circle me-2"
+     alt="logo" 
+     style="width:40px; height:40px; object-fit:cover;">
+     <span class="fw-bold">Sistema SPA</span>
+ </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="#" onclick="navTo('home')">Página Principal</a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Cadastros</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#" onclick="navTo('user-register')">Usuário</a></li>
+            <li><a class="dropdown-item" href="#" onclick="navTo('client-register')">Cliente</a></li>
+            <li><a class="dropdown-item" href="#" onclick="navTo('product-register')">Produto</a></li>
+          </ul>
+        </li>
+          <!-- MENU LISTAGENS -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            Listagens
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#" onclick="navTo('user-list')">Usuários</a></li>
+            <li><a class="dropdown-item" href="#" onclick="navTo('client-list')">Clientes</a></li>
+            <li><a class="dropdown-item" href="#" onclick="navTo('product-list')">Produtos</a></li>
+          </ul>
+        </li>
+      </ul>
+
+
+      <div class="d-flex align-items-center">
+        <span class="text-white me-3" id="nav-welcome">Bem-vindo, Visitante</span>
+        <button class="btn btn-outline-light btn-sm me-2" onclick="navTo('login')">Login</button>
+        <button class="btn btn-light btn-sm" id="logoutBtn" onclick="logout()" style="display:none">Sair</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HOME -->
+  <section id="home" class="page active">
+    <div class="row align-items-center">
+      <div class="col-md-4 text-center">
+        <img src="download.jpg" class="img-fluid rounded shadow-sm" alt="imagem principal">
+      </div>
+      <div class="col-md-8">
+        <h1 class="display-6">Bem-vindo ao Sistema do SPA</h1>
+        <p class="lead">Bem-vindo ao sistema do nosso SPA!
+Aqui você pode cadastrar clientes, atualizar informações e organizar tudo de forma rápida e prática. Use o menu para navegar entre as páginas e bons atendimentos.✨
+</p>
+    
+        
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- TELA INICIAL -->
+<section id="login" class="page active">
+  <div class="card mx-auto" style="max-width: 400px;">
+    <div class="card-body text-center">
+      <h3 class="mb-4">Bem-vindo!</h3>
+
+      <p class="mb-4">Entre na sua conta ou cadastre-se:</p>
+
+      <button class="btn btn-primary w-100 mb-2" onclick="navTo('login-form')">
+        Já tenho conta (Login)
+      </button>
+
+      <button class="btn btn-secondary w-100" onclick="navTo('user-register')">
+        Criar nova conta
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<!-- FORMULÁRIO DE LOGIN -->
+<section id="login-form" class="page">
+  <div class="card mx-auto" style="max-width: 400px;">
+    <div class="card-body">
+      <h3 class="mb-3">Fazer Login</h3>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="mb-3">
+          <label class="form-label">E-mail</label>
+          <input id="loginEmail" type="email" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Senha</label>
+          <input id="loginPassword" type="password" class="form-control" required>
+        </div>
+
+        <button class="btn btn-success w-100">Entrar</button>
+
+        <button type="button" class="btn btn-link mt-3 w-100"
+                onclick="navTo('user-register')">
+          Criar nova conta
+        </button>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- CADASTRO USUÁRIO -->
+<section id="user-register" class="page">
+  <div class="card">
+    <div class="card-body">
+      <h4 class="mb-3">Cadastrar Usuário</h4>
+      <form id="form-user" onsubmit="event.preventDefault(); salvarUsuario()">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Nome</label>
+            <input id="user-nome" class="form-control" required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">E-mail</label>
+            <input id="user-email" type="email" class="form-control" required>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Perfil</label>
+            <select id="user-perfil" class="form-select">
+              <option>Administrador</option>
+              <option>Atendente</option>
+              <option>Operador</option>
+            </select>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Senha</label>
+            <input id="user-senha" type="password" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button class="btn btn-success">Salvar</button>
+          <button type="button" class="btn btn-secondary" onclick="navTo('user-list')">Voltar</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- LISTAGEM USUÁRIO -->
+  <section id="user-list" class="page">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3>Lista de Usuários</h3>
+      <div><button class="btn btn-primary" onclick="navTo('user-register')">Novo usuário</button></div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead class="table-light"><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Ações</th></tr></thead>
+       <tbody id="tbody-usuarios">
+
+      </table>
+    </div>
+  </section>
+
+  <!-- CADASTRO CLIENTE (AGORA VISÍVEL PELO MENU E PELO BOTÃO 'Novo Cliente') -->
+  <section id="client-register" class="page">
+    <div class="card mb-3">
+      <div class="card-body"><h4 class="mb-0">Cadastro de Cliente</h4></div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <form id="form-client" onsubmit="event.preventDefault(); salvarCliente();">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Nome</label>
+              <input type="text" id="cli-nome" class="form-control" required>
+            </div>
+
+            <div class="col-md-3 mb-3">
+              <label class="form-label">CPF</label>
+              <input type="text" id="cli-cpf" class="form-control" required>
+            </div>
+
+            <div class="col-md-3 mb-3">
+              <label class="form-label">Telefone</label>
+              <input type="text" id="cli-tel" class="form-control">
+            </div>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success">Salvar</button>
+            <button type="button" class="btn btn-secondary" onclick="navTo('client-list')">Voltar à listagem</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTAGEM CLIENTE -->
+  <section id="client-list" class="page">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3>Lista de Clientes</h3>
+      <div><button class="btn btn-primary" onclick="navTo('client-register')">Novo Cliente</button></div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead class="table-light"><tr><th>Nome</th><th>CPF</th><th>Telefone</th><th>Ações</th></tr></thead>
+        <tbody id="tbody-clientes"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CADASTRO PRODUTO -->
+  <section id="product-register" class="page">
+  <div class="row">
+    <div class="col-md-8">
+      <h3>Cadastrar Produto</h3>
+
+      <form id="form-product" onsubmit="event.preventDefault(); salvarProduto();">
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Nome do produto</label>
+            <input id="prod-nome" class="form-control" required>
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <label class="form-label">Preço (R$)</label>
+            <input type="number" id="prod-preco" step="0.01" class="form-control">
+          </div>
+
+          <div class="col-md-3 mb-3">
+            <label class="form-label">Estoque</label>
+            <input type="number" id="prod-estoque" class="form-control">
+          </div>
+
+          <div class="col-md-12 mb-3">
+            <label class="form-label">Descrição</label>
+            <textarea id="prod-desc" class="form-control" rows="3"></textarea>
+          </div>
+
+        </div>
+
+        <div class="d-flex gap-2">
+          <button class="btn btn-success">Salvar</button>
+          <button type="button" class="btn btn-secondary" onclick="navTo('product-list')">Voltar à listagem</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+  
+  <section id="product-list" class="page">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3>Lista de Produtos</h3>
+      <div><button class="btn btn-primary" onclick="navTo('product-register')">Novo produto</button></div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover">
+        <thead class="table-light"><tr><th>Produto</th><th>Preço</th><th>Estoque</th><th>Ações</th></tr></thead>
+        <tbody id="tbody-produtos"></tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let logado = false;
+
+  // -------------------------
+  // DADOS INICIAIS (MEMÓRIA)
+  // -------------------------
+  let clientes = [
+    { nome: 'Roberto Mendes', cpf: '123.456.789-00', tel: '(41) 99888-1111' },
+    { nome: 'Ana Beatriz',     cpf: '987.654.321-00', tel: '(21) 98765-3333' },
+    { nome: 'Fernando Costa',  cpf: '111.222.333-44', tel: '(11) 97654-2222' }
+  ];
+
+  let produtos = [
+    { nome: "Creme Hidratante", preco: 39.90, estoque: 24, desc: "Hidrata a pele" },
+    { nome: "Óleo Corporal",    preco: 19.90, estoque: 10, desc: "Óleo relaxante" },
+    { nome: "Serum Facial",     preco: 9.90,  estoque: 6,  desc: "Serum revitalizante" }
+  ];
+
+  let usuarios = [
+    { nome: "Maria Silva",   email: "maria@ex.com", perfil: "Administrador", senha: "123" },
+    { nome: "João Pereira",  email: "joao@ex.com",  perfil: "Atendente",     senha: "123" },
+    { nome: "Ana Costa",     email: "ana@ex.com",   perfil: "Operador",      senha: "123" }
+  ];
+
+  let indexEdicaoUsuario = -1; // <<< IMPORTANTE
+
+
+
+  // -------------------------
+  // NAVEGAÇÃO ENTRE TELAS
+  // -------------------------
+  function navTo(id) {
+
+  // Se não estiver logado, redireciona para login
+if (!logado && id !== 'login' && id !== 'login-form' && id !== 'user-register') {
+  id = 'login';
+}
+
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+  history.replaceState(null, '', '#' + id);
+
+  // Atualiza listas
+  if (id === 'client-list') carregarClientes();
+  if (id === 'product-list') carregarProdutos();
+  if (id === 'user-list') carregarUsuarios();
+
+  const totalEl = document.getElementById('total-clientes');
+  if (totalEl) totalEl.innerText = clientes.length;
+}
+
+
+
+//loginnnnn
+  function handleLogin(e) {
+  e.preventDefault();
+
+  const email = document.getElementById('loginEmail').value.trim();
+  const senha = document.getElementById('loginPassword').value.trim();
+
+  // procura o usuário cadastrado
+  const usuario = usuarios.find(u => u.email === email && u.senha === senha);
+
+  if (!usuario) {
+    alert("E-mail ou senha incorretos!");
+    return;
+  }
+
+  // >>> LOGIN OK — MARCA COMO LOGADO <<<
+  logado = true;
+  localStorage.setItem("logado", "true"); // opcional mas recomendado
+  localStorage.setItem("usuarioLogado", JSON.stringify(usuario)); // opcional
+
+  // login bem-sucedido
+  document.getElementById('nav-welcome').innerText = 'Bem-vindo, ' + usuario.nome;
+  document.getElementById('logoutBtn').style.display = 'inline-block';
+  navTo('home');
+}
+// LOGOUT
+function logout() {
+  logado = false;
+  document.getElementById('nav-welcome').innerText = 'Bem-vindo, Visitante';
+  document.getElementById('logoutBtn').style.display = 'none';
+  navTo('login');
+}
+
+
+
+  // -------------------------
+  // CLIENTES
+  // -------------------------
+  function carregarClientes() {
+    const tbody = document.getElementById('tbody-clientes');
+    if (!tbody) return;
+
+    tbody.innerHTML = '';
+    clientes.forEach((c, i) => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${c.nome}</td>
+          <td>${c.cpf}</td>
+          <td>${c.tel}</td>
+          <td class="d-flex gap-1">
+            <button class="btn btn-sm btn-outline-secondary" onclick="editarCliente(${i})">Editar</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="excluirCliente(${i})">Excluir</button>
+          </td>
+        </tr>
+      `;
+    });
+  }
+
+  function salvarCliente() {
+    const nome = document.getElementById('cli-nome').value.trim();
+    const cpf  = document.getElementById('cli-cpf').value.trim();
+    const tel  = document.getElementById('cli-tel').value.trim();
+
+    if (!nome || !cpf) {
+      alert('Nome e CPF são obrigatórios.');
+      return;
+    }
+
+    clientes.push({ nome, cpf, tel });
+    document.getElementById('form-client').reset();
+    carregarClientes();
+    navTo('client-list');
+  }
+
+  function excluirCliente(i) {
+    if (confirm('Deseja realmente excluir este cliente?')) {
+      clientes.splice(i, 1);
+      carregarClientes();
+    }
+  }
+
+  function editarCliente(i) {
+    const c = clientes[i];
+    document.getElementById('cli-nome').value = c.nome;
+    document.getElementById('cli-cpf').value = c.cpf;
+    document.getElementById('cli-tel').value = c.tel;
+
+    clientes.splice(i, 1);
+    navTo('client-register');
+  }
+
+
+
+  // -------------------------
+  // PRODUTOS
+  // -------------------------
+  function carregarProdutos() {
+    const tbody = document.getElementById('tbody-produtos');
+    tbody.innerHTML = '';
+
+    produtos.forEach((p, i) => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${p.nome}</td>
+          <td>${p.preco.toFixed(2)}</td>
+          <td>${p.estoque}</td>
+          <td>${p.desc}</td>
+          <td class="d-flex gap-1">
+            <button class="btn btn-sm btn-outline-secondary" onclick="editarProduto(${i})">Editar</button>
+            <button class="btn btn-sm btn-outline-danger" onclick="excluirProduto(${i})">Excluir</button>
+          </td>
+        </tr>`;
+    });
+  }
+
+  function salvarProduto() {
+    const nome = document.getElementById('prod-nome').value.trim();
+    const preco = parseFloat(document.getElementById('prod-preco').value);
+    const estoque = parseInt(document.getElementById('prod-estoque').value);
+    const desc = document.getElementById('prod-desc').value.trim();
+
+    if (!nome) {
+      alert('Nome é obrigatório');
+      return;
+    }
+
+    produtos.push({ nome, preco, estoque, desc });
+    document.getElementById('form-product').reset();
+    navTo('product-list');
+  }
+
+  function excluirProduto(i) {
+    if (confirm('Deseja realmente excluir este produto?')) {
+      produtos.splice(i,1);
+      carregarProdutos();
+    }
+  }
+
+  function editarProduto(i) {
+    const p = produtos[i];
+    document.getElementById('prod-nome').value = p.nome;
+    document.getElementById('prod-preco').value = p.preco;
+    document.getElementById('prod-estoque').value = p.estoque;
+    document.getElementById('prod-desc').value = p.desc;
+
+    produtos.splice(i, 1);
+    navTo('product-register');
+  }
+
+
+
+  // -------------------------
+  // USUÁRIOS
+  // -------------------------
+  function carregarUsuarios() {
+  const tabela = document.getElementById("tbody-usuarios");
+  tabela.innerHTML = "";
+
+  usuarios.forEach((u, i) => {
+    tabela.innerHTML += `
+      <tr>
+        <td>${u.nome}</td>
+        <td>${u.email}</td>
+        <td>${u.perfil}</td>
+        <td class="d-flex gap-1">
+          <button class="btn btn-sm btn-warning text-white" onclick="editarUsuario(${i})">
+            <i class="bi bi-pencil-square"></i>
+          </button>
+          <button class="btn btn-sm btn-danger" onclick="excluirUsuario(${i})">
+            <i class="bi bi-trash"></i>
+          </button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+
+  function salvarUsuario() {
+    const nome = document.getElementById("user-nome").value.trim();
+    const email = document.getElementById("user-email").value.trim();
+    const perfil = document.getElementById("user-perfil").value;
+    const senha = document.getElementById("user-senha").value.trim();
+
+    if (!nome || !email || !senha) {
+      alert("Preencha todos os campos!");
+      return;
+    }
+
+    const usuario = { nome, email, perfil, senha };
+
+    // EDITAR
+    if (indexEdicaoUsuario >= 0) {
+      usuarios[indexEdicaoUsuario] = usuario;
+      indexEdicaoUsuario = -1;
+    }
+    // NOVO
+    else {
+      usuarios.push(usuario);
+    }
+
+    document.getElementById("form-user").reset();
+    navTo('user-list');
+    carregarUsuarios();
+  }
+
+  function editarUsuario(i) {
+    const u = usuarios[i];
+    indexEdicaoUsuario = i;
+
+    document.getElementById("user-nome").value = u.nome;
+    document.getElementById("user-email").value = u.email;
+    document.getElementById("user-perfil").value = u.perfil;
+    document.getElementById("user-senha").value = u.senha;
+
+    navTo('user-register');
+  }
+
+  function excluirUsuario(i) {
+    if (!confirm("Deseja realmente excluir este usuário?")) return;
+    usuarios.splice(i, 1);
+    carregarUsuarios();
+  }
+
+</script>
+
+</body>
+</html>
